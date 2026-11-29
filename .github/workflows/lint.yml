@@ -1,0 +1,20 @@
+name: lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: hadolint
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: netbox/Dockerfile
+        continue-on-error: true
+      - name: shellcheck
+        run: |
+          sudo apt-get install -y shellcheck
+          find scripts -name '*.sh' -exec shellcheck {} + || true
