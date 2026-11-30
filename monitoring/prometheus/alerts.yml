@@ -1,0 +1,20 @@
+groups:
+  - name: netbox
+    rules:
+      - alert: NetBoxDown
+        expr: probe_success{job="netbox-http"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "NetBox недоступен ({{ $labels.instance }})"
+
+  - name: general
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Цель {{ $labels.job }} недоступна"
