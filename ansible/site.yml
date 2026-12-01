@@ -1,0 +1,6 @@
+- name: Развернуть стек NetBox
+  hosts: netbox
+  become: true
+  roles:
+    - docker
+    - netbox-stack
