@@ -1,0 +1,6 @@
+all:
+  children:
+    netbox:
+      hosts:
+        localhost:
+          ansible_connection: local

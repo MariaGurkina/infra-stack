@@ -1,0 +1,4 @@
+netbox_dir: /opt/netbox
+netbox_allowed_hosts: "*"
+netbox_superuser_name: admin
+netbox_superuser_email: admin@example.com
