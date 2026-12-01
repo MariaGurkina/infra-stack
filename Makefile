@@ -3,7 +3,7 @@
 NETBOX_DIR   := netbox
 MON_DIR      := monitoring
 BACKUP_DIR   ?= $(HOME)/netbox-backups
-INVENTORY    ?= inventories/dev/hosts.yml
+INVENTORY    ?= inventories/dev/hosts-local.yml
 
 help: ## Показать список команд
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-18s %s\n", $$1, $$2}'
