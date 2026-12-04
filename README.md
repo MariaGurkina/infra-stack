@@ -19,6 +19,9 @@
 | Ansible | Установка Docker и поднятие стека на чистой VM | `ansible/` |
 | Makefile | Единые команды для типовых действий | `Makefile` |
 | GitHub Actions | Линтинг и проверки при каждом push | `.github/workflows/` |
+| Python-выгрузка | Выгрузка устройств из NetBox через REST API в CSV | `scripts/python/` |
+| Kubernetes (kind + Helm) | Кластер kind и kube-prometheus-stack в namespace `monitoring` | `kubernetes/` |
+| Публикация образа | Сборка и push образа `netbox-inventory` в GHCR по тегу `v*` | `.github/workflows/publish.yml` |
 
 ## Схема
 
@@ -98,6 +101,25 @@ sudo systemctl enable --now netbox-backup.timer
 systemctl list-timers | grep netbox
 ```
 
+### Выгрузка устройств из NetBox
+
+Скрипт читает список устройств через REST API NetBox, обрабатывает пагинацию и сохраняет результат в `devices.csv`.
+
+```bash
+export NETBOX_URL=http://localhost:8000
+export NETBOX_TOKEN='твой_токен'
+python scripts/python/netbox_inventory.py
+```
+
+Или из образа, опубликованного в GHCR:
+
+```bash
+docker run --rm --network host \
+  -e NETBOX_URL=http://localhost:8000 \
+  -e NETBOX_TOKEN='твой_токен' \
+  ghcr.io/mariagurkina/netbox-inventory:0.1.0
+```
+
 ## Что сделано самостоятельно, а что взято из документации
 
 Самостоятельно: структура репозитория, compose-файлы, конфиги Prometheus, алерты и blackbox-проверка, provisioning Grafana, скрипт бэкапа с ротацией, systemd-юниты, роли Ansible, Makefile, эта документация.
@@ -153,3 +175,8 @@ systemctl list-timers | grep netbox
 ## Terraform
 
 Провайдер сообщества, ручная смена Secure Boot и контрольной точки, tofu state rm, IP у VM динамический
+
+### CI/CD
+
+- При каждом push и PR запускается `lint`: hadolint, shellcheck, проверки Ansible.
+- При push тега `v*` workflow `publish` собирает образ и публикует его в GHCR с тегами версии и `latest`.
